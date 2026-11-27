@@ -74,9 +74,8 @@
       <p id="currentInfo">現在の天気を取得しています...</p>
     </div>
     <h3>12時間の天気・気温予測</h3>
-    <div class="hourly-container" id="hourlyContainer"></div>
-  `;
-  document.body.appendChild(container);
+    <div class="hourly-container" id="hourlyContainer"></
+    document.getElementById('weather').appendChild(container);
 
   // 3. ロジック（JavaScriptの関数部分）
   function getWeatherText(code) {
