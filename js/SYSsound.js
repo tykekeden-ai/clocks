@@ -5,7 +5,7 @@
 // =========================
 
 const SYS_SOUND_URL =
-    "https://tykekeden-ai.github.io/clocks/sounds/alarm.mp3";
+    "https://tykekeden-ai.github.io/clocks/alarm.mp3";
 
 const SYS_SOUND = new Audio(SYS_SOUND_URL);
 
