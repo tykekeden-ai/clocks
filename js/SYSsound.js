@@ -109,3 +109,19 @@ async function prepareSysSound() {
         console.error("電子音の準備失敗:", error);
     }
 }
+async function prepareSysSound() {
+    try {
+        const context = getSysAudioContext();
+
+        console.log("AudioContext state:", context.state);
+
+        await context.resume();
+
+        console.log("AudioContext resumed:", context.state);
+
+        playDigitalBeep();
+
+    } catch (error) {
+        console.error("音声準備エラー:", error);
+    }
+}
