@@ -160,8 +160,6 @@ const cityAliases = {
 
 const searchName = cityAliases[cityName] || cityName;
 
-      const searchName = cityAliases[cityName] || cityName;
-
       // 都市の位置情報を取得
       const geoUrl =
         `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(searchName)}&count=1&language=ja`;
