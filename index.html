@@ -4,52 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
     <title>時計</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>時計</h1>
-    </header>
+<header>
+    <h1>時計</h1>
+</header>
 
-    <main>
+<main>
 
-        <!-- =========================
-             ⌚ メイン時計
-        ========================== -->
-        <section id="clock-section">
+    <!-- =========================
+         ⌚ メイン時計
+    ========================== -->
+    <section id="clock-section">
 
-            <div id="clock-display">
+        <div id="clock-display">
 
-                <!-- アナログ時計 -->
-                <div id="analog-clock" class="analog-clock">
-                    <span class="clock-number number-12">12</span>
-                    <span class="clock-number number-3">3</span>
-                    <span class="clock-number number-6">6</span>
-                    <span class="clock-number number-9">9</span>
+            <!-- 日付はclock.jsで自動生成 -->
 
-                    <div id="hour-hand" class="clock-hand hour-hand"></div>
-                    <div id="minute-hand" class="clock-hand minute-hand"></div>
-                    <div id="second-hand" class="clock-hand second-hand"></div>
-                    <div class="clock-center"></div>
-                </div>
+            <!-- アナログ時計 -->
+            <div id="analog-clock" class="analog-clock">
+                <span class="clock-number number-12">12</span>
+                <span class="clock-number number-3">3</span>
+                <span class="clock-number number-6">6</span>
+                <span class="clock-number number-9">9</span>
 
-                <!-- デジタル時計 -->
-                <div id="clock">00:00:00</div>
-
+                <div id="hour-hand" class="clock-hand hour-hand"></div>
+                <div id="minute-hand" class="clock-hand minute-hand"></div>
+                <div id="second-hand" class="clock-hand second-hand"></div>
+                <div class="clock-center"></div>
             </div>
 
-        </section>
+            <!-- デジタル時計 -->
+            <div id="clock">00:00:00</div>
+
+        </div>
+
+    </section>
 
 
-        <!-- =========================
-             🌍 ワールドタイム
-        ========================== -->
-        <section id="world-time">
+    <!-- =========================
+         📱 アプリケーション
+    ========================== -->
+    <section id="applications">
 
-            <h2>🌍 ワールドタイム</h2>
+        <h2>📱 アプリケーション</h2>
+
+        <!-- 🌍 世界時計 -->
+        <section id="world-time" class="app-panel">
+
+            <h2>🌍 世界時計</h2>
 
             <div id="world-clocks"></div>
 
@@ -80,10 +88,8 @@
         </section>
 
 
-        <!-- =========================
-             ⏱️ タイマー
-        ========================== -->
-        <section id="timer">
+        <!-- ⏱️ タイマー -->
+        <section id="timer" class="app-panel">
 
             <h2>⏱️ タイマー</h2>
 
@@ -131,10 +137,8 @@
         </section>
 
 
-        <!-- =========================
-             🔔 アラーム
-        ========================== -->
-        <section id="alarm">
+        <!-- 🔔 アラーム -->
+        <section id="alarm" class="app-panel">
 
             <h2>🔔 アラーム</h2>
 
@@ -161,10 +165,8 @@
         </section>
 
 
-        <!-- =========================
-             ⏱️ ストップウォッチ
-        ========================== -->
-        <section id="stopwatch">
+        <!-- ⏱️ ストップウォッチ -->
+        <section id="stopwatch" class="app-panel">
 
             <h2>⏱️ ストップウォッチ</h2>
 
@@ -179,7 +181,6 @@
                 <button id="stopwatch-reset">🔄 リセット</button>
             </div>
 
-            <!-- ラップタイム -->
             <div id="stopwatch-laps">
                 <h3>ラップタイム</h3>
                 <ol id="stopwatch-lap-list"></ol>
@@ -188,10 +189,8 @@
         </section>
 
 
-        <!-- =========================
-             🌦️ 天気
-        ========================== -->
-        <section id="weather">
+        <!-- 🌦️ 天気 -->
+        <section id="weather" class="app-panel">
 
             <h2>🌦️ 天気</h2>
 
@@ -201,69 +200,79 @@
 
         </section>
 
-
-        <!-- =========================
-             ⚙️ 設定
-        ========================== -->
-        <section id="settings">
-
-            <h2>⚙️ 設定</h2>
-
-            <button id="settings-items">項目変更</button>
-
-            <div id="settings-panel" hidden>
-
-                <!-- 時計の表示方式 -->
-                <h3>⌚ 時計の表示方式</h3>
-
-                <select id="clock-mode">
-                    <option value="analog">アナログ</option>
-                    <option value="digital">デジタル</option>
-                    <option value="hybrid" selected>
-                        アナログ／デジタル
-                    </option>
-                </select>
-
-                <!-- 色変更 -->
-                <h3>🎨 色変更</h3>
-
-                <label for="color-target">変更する項目：</label>
-
-                <select id="color-target">
-                    <option value="background">背景</option>
-                    <option value="text">文字</option>
-                    <option value="clock">時計の表示窓</option>
-                    <option value="timer">タイマー</option>
-                    <option value="alarm">アラーム</option>
-                    <option value="button">ボタン</option>
-                </select>
-
-                <input
-                    type="color"
-                    id="color-picker"
-                    value="#000000"
-                >
-
-                <button id="color-apply">色を適用</button>
-
-            </div>
-
-        </section>
-
-    </main>
+    </section>
 
 
     <!-- =========================
-         JavaScript
+         ⚙️ 設定
     ========================== -->
-    <script src="js/clock.js"></script>
-    <script src="js/worldtime.js"></script>
-    <script src="js/SYSsound.js"></script>
-    <script src="js/timer.js"></script>
-    <script src="js/alarm.js"></script>
-    <script src="js/stopwatch.js"></script>
-    <script src="js/weather.js"></script>
-    <script src="js/settings.js"></script>
+    <section id="settings">
+
+        <h2>⚙️ 設定</h2>
+
+        <button
+            id="settings-items"
+            aria-expanded="false"
+            aria-controls="settings-panel"
+        >
+            項目変更
+        </button>
+
+        <div id="settings-panel" hidden>
+
+            <!-- 時計の表示方式 -->
+            <h3>⌚ 時計の表示方式</h3>
+
+            <select id="clock-mode">
+                <option value="analog">アナログ</option>
+                <option value="digital">デジタル</option>
+                <option value="hybrid" selected>
+                    アナログ／デジタル
+                </option>
+            </select>
+
+            <!-- 色変更 -->
+            <h3>🎨 色変更</h3>
+
+            <label for="color-target">
+                変更する項目：
+            </label>
+
+            <select id="color-target">
+                <option value="background">背景</option>
+                <option value="text">文字</option>
+                <option value="application">アプリケーション</option>
+            </select>
+
+            <input
+                type="color"
+                id="color-picker"
+                value="#000000"
+                aria-label="変更する色"
+            >
+
+            <button id="color-apply">
+                色を適用
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     JavaScript
+========================== -->
+<script src="js/clock.js"></script>
+<script src="js/worldtime.js"></script>
+<script src="js/SYSsound.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/alarm.js"></script>
+<script src="js/stopwatch.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/settings.js"></script>
 
 </body>
 </html>
