@@ -1,3 +1,4 @@
+
 // ==================================
 // ⏰ 時計の表示切り替え
 // ==================================
@@ -10,6 +11,13 @@ const hourHand = document.getElementById("hour-hand");
 const minuteHand = document.getElementById("minute-hand");
 const secondHand = document.getElementById("second-hand");
 
+// 日付表示欄を作成
+const dateDisplay = document.createElement("div");
+dateDisplay.id = "date-display";
+
+// デジタル時計の直前に配置
+digitalClock.parentNode.insertBefore(dateDisplay, digitalClock);
+
 // 表示方式を切り替える
 function changeClockMode() {
     const mode = clockMode.value;
@@ -21,6 +29,9 @@ function changeClockMode() {
     digitalClock.style.display =
         (mode === "digital" || mode === "hybrid")
             ? "block" : "none";
+
+    // 日付欄はどのモードでも表示
+    dateDisplay.style.display = "block";
 }
 
 // 時計を更新する
@@ -31,6 +42,14 @@ function updateClock() {
     const minutes = now.getMinutes();
     const seconds = now.getSeconds();
     const milliseconds = now.getMilliseconds();
+
+    // 日付表示（曜日は英語3文字）
+    const weekday = new Intl.DateTimeFormat("en-US", {
+        weekday: "short"
+    }).format(now);
+
+    dateDisplay.textContent =
+        `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${weekday}`;
 
     // デジタル表示
     const time =
