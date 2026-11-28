@@ -1,7 +1,24 @@
 
-/* =========================================
-   🎨 基本設定
-========================================= */
+/* =========================
+   時計アプリ CSS
+========================= */
+
+/* ---------- 基本設定 ---------- */
+
+:root {
+    --page-bg: #ffffff;
+    --text-color: #000000;
+
+    --app-bg: #ffffff;
+    --app-border: #000000;
+
+    --button-bg: #000000;
+    --button-text: #ffffff;
+
+    --input-bg: #ffffff;
+    --input-text: #000000;
+    --input-border: #000000;
+}
 
 * {
     box-sizing: border-box;
@@ -9,161 +26,195 @@
 
 body {
     margin: 0;
-    padding: 25px 18px;
-    min-height: 100vh;
-
-    color: #000;
-    background: #fff;
-
+    padding: 16px;
+    background: var(--page-bg);
+    color: var(--text-color);
     font-family:
-        "Hiragino Kaku Gothic ProN",
-        "Yu Gothic",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
         sans-serif;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
 }
 
 header {
     text-align: center;
+    margin-bottom: 20px;
 }
 
 h1 {
-    font-size: 30px;
-    letter-spacing: 4px;
-    margin: 10px 0 25px;
+    margin: 8px 0;
+    font-size: 1.8rem;
 }
 
 h2 {
-    border-bottom: 2px solid #000;
-    padding-bottom: 9px;
     margin-top: 0;
+    font-size: 1.25rem;
 }
 
 h3 {
-    margin-top: 18px;
+    font-size: 1.05rem;
 }
 
 main {
     width: 100%;
+    max-width: 720px;
     margin: 0 auto;
 }
 
 
-/* =========================================
-   📦 アプリパネル
-========================================= */
+/* ---------- 共通パネル ---------- */
 
 section {
-    max-width: 850px;
-    margin: 22px auto;
-    padding: 20px;
+    margin-bottom: 18px;
+    padding: 16px;
+    border: 2px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-bg);
+    color: var(--text-color);
+}
 
-    color: #000;
-    background: #fff;
+#applications {
+    padding: 16px;
+}
 
-    border: 2px solid #000;
-    border-radius: 10px;
+#applications > h2 {
+    margin-bottom: 16px;
+}
+
+.app-panel {
+    margin-bottom: 14px;
+}
+
+.app-panel:last-child {
+    margin-bottom: 0;
 }
 
 
-/* =========================================
-   ⌚ 時計表示エリア
-========================================= */
+/* ---------- ボタン ---------- */
+
+button {
+    min-height: 40px;
+    margin: 4px 3px;
+    padding: 8px 14px;
+
+    border: 2px solid var(--app-border);
+    border-radius: 8px;
+
+    background: var(--button-bg);
+    color: var(--button-text);
+
+    font-size: 0.95rem;
+    cursor: pointer;
+
+    transition:
+        opacity 0.15s,
+        transform 0.15s;
+}
+
+button:active {
+    opacity: 0.75;
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #777777;
+    outline-offset: 3px;
+}
+
+
+/* ---------- 入力欄 ---------- */
+
+input,
+select {
+    min-height: 38px;
+    max-width: 100%;
+    margin: 4px;
+    padding: 6px 9px;
+
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+
+    background: var(--input-bg);
+    color: var(--input-text);
+
+    font-size: 1rem;
+}
+
+input[type="color"] {
+    width: 54px;
+    height: 42px;
+    padding: 3px;
+    vertical-align: middle;
+}
+
+
+/* ---------- メイン時計 ---------- */
+
+#clock-section {
+    text-align: center;
+}
 
 #clock-display {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
-
-    margin: 20px auto;
+    gap: 12px;
+    padding: 12px;
 }
+
+/* 日付 */
 
 #date-display {
-    display: block;
-    margin: 8px auto;
-
-    text-align: center;
-    font-size: 18px;
+    order: 0;
+    font-size: 1rem;
     font-weight: bold;
-    letter-spacing: 1px;
 }
 
-
-/* デジタル時計 */
-
-#clock {
-    width: 100%;
-    max-width: 650px;
-
-    margin: 10px auto;
-    padding: 30px 15px;
-
-    color: #000;
-    background: #fff;
-
-    border: 3px solid #000;
-    border-radius: 8px;
-
-    text-align: center;
-    font-family: monospace;
-    font-size: clamp(42px, 9vw, 75px);
-    font-weight: bold;
-    letter-spacing: 5px;
-}
-
-
-/* =========================================
-   🕰️ アナログ時計
-========================================= */
+/* アナログ時計 */
 
 .analog-clock {
-    display: none;
     position: relative;
 
-    width: min(75vw, 280px);
-    aspect-ratio: 1 / 1;
+    width: 220px;
+    height: 220px;
 
-    border: 8px solid #000;
+    border: 4px solid var(--app-border);
     border-radius: 50%;
 
-    background: #fff;
-
-    box-shadow: inset 0 0 0 3px #000;
+    background: var(--app-bg);
+    color: var(--text-color);
 }
-
-
-/* 文字盤の数字 */
 
 .clock-number {
     position: absolute;
-
-    color: #000;
-    font-size: 22px;
+    font-size: 1.2rem;
     font-weight: bold;
-
     transform: translate(-50%, -50%);
 }
 
 .number-12 {
-    top: 12%;
+    top: 10%;
     left: 50%;
 }
 
 .number-3 {
     top: 50%;
-    left: 88%;
+    left: 90%;
 }
 
 .number-6 {
-    top: 88%;
+    top: 90%;
     left: 50%;
 }
 
 .number-9 {
     top: 50%;
-    left: 12%;
+    left: 10%;
 }
-
 
 /* 時計の針 */
 
@@ -173,141 +224,93 @@ section {
     left: 50%;
 
     transform-origin: bottom center;
-    border-radius: 10px;
+    border-radius: 5px;
 }
 
 .hour-hand {
-    width: 7px;
-    height: 25%;
-    background: #000;
-    z-index: 2;
+    width: 6px;
+    height: 27%;
+    background: var(--text-color);
 }
 
 .minute-hand {
-    width: 5px;
-    height: 36%;
-    background: #000;
-    z-index: 3;
+    width: 4px;
+    height: 37%;
+    background: var(--text-color);
 }
 
 .second-hand {
     width: 2px;
-    height: 40%;
-    background: #555;
-    z-index: 4;
+    height: 42%;
+    background: #cc3333;
 }
-
-
-/* 中央の軸 */
 
 .clock-center {
     position: absolute;
     top: 50%;
     left: 50%;
 
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
 
-    background: #000;
-    border: 2px solid #fff;
     border-radius: 50%;
+    background: var(--text-color);
 
     transform: translate(-50%, -50%);
-    z-index: 5;
+}
+
+/* デジタル時計 */
+
+#clock {
+    padding: 12px 20px;
+
+    border: 3px solid var(--app-border);
+    border-radius: 10px;
+
+    background: var(--app-bg);
+    color: var(--text-color);
+
+    font-size: 2rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
 }
 
 
-/* =========================================
-   🔘 ボタン
-========================================= */
-
-button {
-    margin: 4px;
-    padding: 9px 15px;
-
-    color: #fff;
-    background: #000;
-
-    border: 1px solid #000;
-    border-radius: 6px;
-
-    font-size: 14px;
-    cursor: pointer;
-
-    transition: 0.2s;
-}
-
-button:hover {
-    color: #000;
-    background: #fff;
-}
-
-button:focus-visible,
-select:focus-visible,
-input:focus-visible {
-    outline: 2px solid #555;
-    outline-offset: 3px;
-}
-
-
-/* =========================================
-   📝 入力・選択欄
-========================================= */
-
-select,
-input {
-    max-width: 100%;
-    padding: 7px;
-
-    color: #000;
-    background: #fff;
-
-    border: 1px solid #000;
-    border-radius: 5px;
-}
-
-input[type="color"] {
-    width: 50px;
-    height: 38px;
-    padding: 2px;
-    cursor: pointer;
-}
-
-
-/* =========================================
-   🌍 ワールドタイム
-========================================= */
+/* ---------- ワールドタイム ---------- */
 
 #world-clocks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#world-clocks > div {
+    padding: 10px;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    background: var(--app-bg);
+    color: var(--text-color);
 }
 
 
-/* =========================================
-   ⏱️ タイマー
-========================================= */
+/* ---------- タイマー ---------- */
 
 #timer-display {
-    margin: 15px 0;
-
-    color: #000;
-    font-family: monospace;
-    font-size: 38px;
+    margin: 12px 0;
+    font-size: 2rem;
     font-weight: bold;
+    font-variant-numeric: tabular-nums;
     text-align: center;
 }
 
-
-/* 時間選択ホイール */
-
 .timer-wheels {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 5px;
+    margin: 12px 0;
 }
 
 .timer-unit {
@@ -317,158 +320,142 @@ input[type="color"] {
 }
 
 .timer-unit select {
-    width: 60px;
-    height: 35px;
-    font-size: 18px;
-}
-
-.timer-unit span {
-    font-size: 12px;
+    min-width: 65px;
 }
 
 .timer-colon {
-    margin-bottom: 18px;
-    font-size: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
 }
 
 
-/* =========================================
-   🔔 アラーム
-========================================= */
+/* ---------- アラーム ---------- */
 
 #alarm-display {
-    margin: 15px 0;
-
-    color: #000;
-    font-family: monospace;
-    font-size: 25px;
+    margin: 12px 0;
+    font-size: 1.8rem;
     font-weight: bold;
     text-align: center;
 }
 
 
-/* =========================================
-   ⏱️ ストップウォッチ
-========================================= */
-
-#stopwatch {
-    text-align: center;
-    margin-top: 20px;
-}
+/* ---------- ストップウォッチ ---------- */
 
 #stopwatch-display {
-    margin: 15px 0;
-
-    color: #000;
-    font-family: monospace;
-    font-size: 42px;
+    margin: 12px 0;
+    font-size: 1.8rem;
     font-weight: bold;
-    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
     text-align: center;
 }
 
 #stopwatch-controls {
     display: flex;
-    justify-content: center;
-    gap: 10px;
     flex-wrap: wrap;
+    justify-content: center;
 }
 
-#stopwatch-controls button {
-    font-size: 16px;
-    padding: 8px 16px;
+#stopwatch-laps {
+    margin-top: 16px;
 }
 
 #stopwatch-lap-list {
-    text-align: left;
+    padding-left: 28px;
+}
+
+#stopwatch-lap-list li {
+    padding: 5px 0;
+    font-variant-numeric: tabular-nums;
 }
 
 
-/* =========================================
-   🌦️ 天気
-========================================= */
+/* ---------- 天気 ---------- */
 
 #weather-display {
     width: 100%;
 }
 
+#weather-display section {
+    margin-top: 10px;
+}
 
-/* =========================================
-   ⚙️ 設定
-========================================= */
+#weather-display button {
+    margin-top: 6px;
+}
+
+#weather-display select,
+#weather-display input {
+    max-width: 100%;
+}
+
+#weather-current,
+#weather-hourly,
+#weather-daily {
+    width: 100%;
+}
+
+
+/* ---------- 設定 ---------- */
 
 #settings-panel {
-    margin-top: 15px;
+    margin-top: 14px;
 }
 
 #settings-panel h3 {
-    border-bottom: 1px solid #999;
-    padding-bottom: 6px;
+    margin-top: 20px;
 }
 
-#clock-mode {
-    padding: 9px 14px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-
-/* =========================================
-   🎨 既存カラー設定との互換
-========================================= */
-
-body[data-theme="color"] {
-    color: #263342;
-    background: linear-gradient(135deg, #dceeff, #f7fbff);
-}
-
-body[data-theme="color"] section {
-    color: #263342;
-    background: #fff;
-    border-color: #a8c9e8;
-}
-
-body[data-theme="color"] h1,
-body[data-theme="color"] h2 {
-    color: #315b83;
-}
-
-body[data-theme="color"] button {
-    color: #fff;
-    background: #4388bd;
-    border-color: #80b5df;
+#settings-panel label {
+    display: inline-block;
+    margin: 6px 0;
 }
 
 
-/* =========================================
-   📱 スマートフォン対応
-========================================= */
+/* ---------- 非表示 ---------- */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ---------- スマートフォン ---------- */
 
 @media (max-width: 600px) {
 
     body {
-        padding: 15px 10px;
+        padding: 8px;
     }
 
     section {
-        padding: 15px;
-        margin: 16px auto;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
     }
 
-    h1 {
-        font-size: 25px;
+    #applications {
+        padding: 10px;
     }
 
-    #date-display {
-        font-size: 16px;
+    .analog-clock {
+        width: 190px;
+        height: 190px;
     }
 
+    #clock {
+        font-size: 1.7rem;
+    }
+
+    #timer-display,
     #stopwatch-display {
-        font-size: 32px;
+        font-size: 1.5rem;
     }
 
-    #stopwatch-controls {
-        gap: 5px;
+    button {
+        padding: 8px 10px;
+        font-size: 0.9rem;
     }
 
+    #world-clocks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
