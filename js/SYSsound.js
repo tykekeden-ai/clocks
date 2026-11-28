@@ -1,127 +1,60 @@
 
 // =========================
 // 🔊 SYS Sound
-// Web Audio API オリジナル電子音
+// システムサウンド管理
 // =========================
 
-let sysAudioContext = null;
-let sysSoundTimer = null;
-let sysSoundPlaying = false;
+const SYS_SOUND_URL =
+    "https://tykekeden-ai.github.io/clocks/sounds/alarm.mp3";
 
-function getSysAudioContext() {
-    const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
+const SYS_SOUND = new Audio(SYS_SOUND_URL);
 
-    if (!AudioContextClass) {
-        throw new Error("Web Audio APIに非対応です");
-    }
+SYS_SOUND.preload = "auto";
+SYS_SOUND.loop = true;
 
-    if (!sysAudioContext) {
-        sysAudioContext = new AudioContextClass();
-    }
+// =========================
+// 🔊 システムサウンド再生
+// =========================
 
-    return sysAudioContext;
+function playSysSound() {
+    SYS_SOUND.currentTime = 0;
+
+    return SYS_SOUND.play()
+        .then(() => {
+            console.log("🔊 SYS Sound 再生成功");
+        })
+        .catch(error => {
+            console.error("🔇 SYS Sound 再生失敗:", error);
+            throw error;
+        });
 }
 
-// 電子音を1回鳴らす
-function playDigitalBeep() {
-    const context = getSysAudioContext();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
+// =========================
+// 🔇 システムサウンド停止
+// =========================
 
-    oscillator.type = "square";
-    oscillator.frequency.setValueAtTime(
-        880,
-        context.currentTime
-    );
-
-    gain.gain.setValueAtTime(0.0001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-        0.12,
-        context.currentTime + 0.01
-    );
-    gain.gain.setValueAtTime(
-        0.12,
-        context.currentTime + 0.12
-    );
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        context.currentTime + 0.14
-    );
-
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-
-    oscillator.start();
-    oscillator.stop(context.currentTime + 0.15);
-}
-
-// システムサウンド再生
-async function playSysSound() {
-    const context = getSysAudioContext();
-
-    if (context.state === "suspended") {
-        await context.resume();
-    }
-
-    if (sysSoundPlaying) return;
-
-    sysSoundPlaying = true;
-    let beepCount = 0;
-
-    const playLoop = () => {
-        if (!sysSoundPlaying) return;
-
-        if (beepCount < 3) {
-            playDigitalBeep();
-            beepCount++;
-            sysSoundTimer = setTimeout(playLoop, 260);
-        } else {
-            beepCount = 0;
-            sysSoundTimer = setTimeout(playLoop, 650);
-        }
-    };
-
-    playLoop();
-}
-
-// システムサウンド停止
 function stopSysSound() {
-    sysSoundPlaying = false;
+    SYS_SOUND.pause();
+    SYS_SOUND.currentTime = 0;
 
-    if (sysSoundTimer !== null) {
-        clearTimeout(sysSoundTimer);
-        sysSoundTimer = null;
-    }
+    console.log("🔇 SYS Sound 停止");
 }
 
-// システムサウンド準備
-async function prepareSysSound() {
-    try {
-        const context = getSysAudioContext();
+// =========================
+// 🔊 システムサウンド準備
+// =========================
 
-        if (context.state === "suspended") {
-            await context.resume();
-        }
+function prepareSysSound() {
+    SYS_SOUND.currentTime = 0;
 
-        console.log("電子音の準備完了");
-    } catch (error) {
-        console.error("電子音の準備失敗:", error);
-    }
-}
-async function prepareSysSound() {
-    try {
-        const context = getSysAudioContext();
+    return SYS_SOUND.play()
+        .then(() => {
+            SYS_SOUND.pause();
+            SYS_SOUND.currentTime = 0;
 
-        console.log("AudioContext state:", context.state);
-
-        await context.resume();
-
-        console.log("AudioContext resumed:", context.state);
-
-        playDigitalBeep();
-
-    } catch (error) {
-        console.error("音声準備エラー:", error);
-    }
+            console.log("🔊 SYS Sound 準備完了");
+        })
+        .catch(error => {
+            console.error("🔇 SYS Sound 準備失敗:", error);
+        });
 }
