@@ -3,21 +3,19 @@
    時計アプリ CSS
 ========================= */
 
-/* ---------- 基本設定 ---------- */
-
 :root {
     --page-bg: #ffffff;
     --text-color: #000000;
 
-    --app-bg: #ffffff;
-    --app-border: #000000;
+    --app-bg: rgba(255, 255, 255, 0.92);
+    --app-border: #333333;
 
-    --button-bg: #000000;
+    --button-bg: #333333;
     --button-text: #ffffff;
 
     --input-bg: #ffffff;
     --input-text: #000000;
-    --input-border: #000000;
+    --input-border: #555555;
 }
 
 * {
@@ -27,17 +25,17 @@
 body {
     margin: 0;
     padding: 16px;
-    background: var(--page-bg);
+    min-height: 100vh;
+    background-color: var(--page-bg);
+    background-image: var(--page-image, none);
+    background-size: var(--page-image-size, cover);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: var(--text-color);
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Helvetica Neue",
-        Arial,
-        sans-serif;
-    transition:
-        background-color 0.2s,
-        color 0.2s;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Arial, sans-serif;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 header {
@@ -65,8 +63,7 @@ main {
     margin: 0 auto;
 }
 
-
-/* ---------- 共通パネル ---------- */
+/* ---------- パネル ---------- */
 
 section {
     margin-bottom: 18px;
@@ -75,6 +72,12 @@ section {
     border-radius: 12px;
     background: var(--app-bg);
     color: var(--text-color);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#clock-section,
+#applications {
+    background: var(--app-bg);
 }
 
 #applications {
@@ -93,26 +96,20 @@ section {
     margin-bottom: 0;
 }
 
-
 /* ---------- ボタン ---------- */
 
 button {
     min-height: 40px;
     margin: 4px 3px;
     padding: 8px 14px;
-
     border: 2px solid var(--app-border);
     border-radius: 8px;
-
     background: var(--button-bg);
     color: var(--button-text);
-
     font-size: 0.95rem;
     cursor: pointer;
-
-    transition:
-        opacity 0.15s,
-        transform 0.15s;
+    transition: opacity 0.15s, transform 0.15s,
+        background-color 0.2s, border-color 0.2s;
 }
 
 button:active {
@@ -125,7 +122,6 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-
 /* ---------- 入力欄 ---------- */
 
 input,
@@ -134,13 +130,10 @@ select {
     max-width: 100%;
     margin: 4px;
     padding: 6px 9px;
-
     border: 1px solid var(--input-border);
     border-radius: 6px;
-
     background: var(--input-bg);
     color: var(--input-text);
-
     font-size: 1rem;
 }
 
@@ -151,6 +144,10 @@ input[type="color"] {
     vertical-align: middle;
 }
 
+input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+}
 
 /* ---------- メイン時計 ---------- */
 
@@ -166,25 +163,18 @@ input[type="color"] {
     padding: 12px;
 }
 
-/* 日付 */
-
 #date-display {
     order: 0;
     font-size: 1rem;
     font-weight: bold;
 }
 
-/* アナログ時計 */
-
 .analog-clock {
     position: relative;
-
     width: 220px;
     height: 220px;
-
     border: 4px solid var(--app-border);
     border-radius: 50%;
-
     background: var(--app-bg);
     color: var(--text-color);
 }
@@ -216,13 +206,10 @@ input[type="color"] {
     left: 10%;
 }
 
-/* 時計の針 */
-
 .clock-hand {
     position: absolute;
     bottom: 50%;
     left: 50%;
-
     transform-origin: bottom center;
     border-radius: 5px;
 }
@@ -249,32 +236,23 @@ input[type="color"] {
     position: absolute;
     top: 50%;
     left: 50%;
-
     width: 12px;
     height: 12px;
-
     border-radius: 50%;
     background: var(--text-color);
-
     transform: translate(-50%, -50%);
 }
 
-/* デジタル時計 */
-
 #clock {
     padding: 12px 20px;
-
     border: 3px solid var(--app-border);
     border-radius: 10px;
-
     background: var(--app-bg);
     color: var(--text-color);
-
     font-size: 2rem;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
-
 
 /* ---------- ワールドタイム ---------- */
 
@@ -292,7 +270,6 @@ input[type="color"] {
     background: var(--app-bg);
     color: var(--text-color);
 }
-
 
 /* ---------- タイマー ---------- */
 
@@ -328,7 +305,6 @@ input[type="color"] {
     font-weight: bold;
 }
 
-
 /* ---------- アラーム ---------- */
 
 #alarm-display {
@@ -337,7 +313,6 @@ input[type="color"] {
     font-weight: bold;
     text-align: center;
 }
-
 
 /* ---------- ストップウォッチ ---------- */
 
@@ -368,7 +343,6 @@ input[type="color"] {
     font-variant-numeric: tabular-nums;
 }
 
-
 /* ---------- 天気 ---------- */
 
 #weather-display {
@@ -394,7 +368,6 @@ input[type="color"] {
     width: 100%;
 }
 
-
 /* ---------- 設定 ---------- */
 
 #settings-panel {
@@ -410,6 +383,26 @@ input[type="color"] {
     margin: 6px 0;
 }
 
+#settings-panel hr {
+    margin: 22px 0;
+    border: 0;
+    border-top: 1px solid var(--app-border);
+}
+
+#theme-status {
+    padding: 8px 10px;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    background: var(--app-bg);
+    font-size: 0.9rem;
+}
+
+#photo-upload-area {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px dashed var(--app-border);
+    border-radius: 10px;
+}
 
 /* ---------- 非表示 ---------- */
 
@@ -417,11 +410,9 @@ input[type="color"] {
     display: none !important;
 }
 
-
 /* ---------- スマートフォン ---------- */
 
 @media (max-width: 600px) {
-
     body {
         padding: 8px;
     }
@@ -457,5 +448,9 @@ input[type="color"] {
 
     #world-clocks {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #theme-select {
+        width: calc(100% - 8px);
     }
 }
