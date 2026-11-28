@@ -10,23 +10,15 @@
 </head>
 
 <body>
-
 <header>
     <h1>時計</h1>
 </header>
 
 <main>
-
-    <!-- =========================
-         ⌚ メイン時計
-    ========================== -->
+    <!-- メイン時計 -->
     <section id="clock-section">
-
         <div id="clock-display">
-
             <!-- 日付はclock.jsで自動生成 -->
-
-            <!-- アナログ時計 -->
             <div id="analog-clock" class="analog-clock">
                 <span class="clock-number number-12">12</span>
                 <span class="clock-number number-3">3</span>
@@ -39,36 +31,23 @@
                 <div class="clock-center"></div>
             </div>
 
-            <!-- デジタル時計 -->
             <div id="clock">00:00:00</div>
-
         </div>
-
     </section>
 
-
-    <!-- =========================
-         📱 アプリケーション
-    ========================== -->
+    <!-- アプリケーション -->
     <section id="applications">
-
         <h2>📱 アプリケーション</h2>
 
-        <!-- 🌍 世界時計 -->
+        <!-- 世界時計 -->
         <section id="world-time" class="app-panel">
-
             <h2>🌍 世界時計</h2>
-
             <div id="world-clocks"></div>
 
-            <button id="more-world-time">
-                ＋ もっと表示
-            </button>
+            <button id="more-world-time">＋ もっと表示</button>
 
             <div id="city-selector" hidden>
-
                 <h3>都市を選択</h3>
-
                 <select id="city-select">
                     <option value="">都市を選択してください</option>
                     <option value="Europe/Paris">パリ</option>
@@ -80,99 +59,67 @@
                     <option value="Asia/Seoul">ソウル</option>
                     <option value="Asia/Kolkata">ニューデリー</option>
                 </select>
-
                 <button id="add-city">追加</button>
-
             </div>
-
         </section>
 
-
-        <!-- ⏱️ タイマー -->
+        <!-- タイマー -->
         <section id="timer" class="app-panel">
-
             <h2>⏱️ タイマー</h2>
-
             <div id="timer-display">00:00:00</div>
 
             <button id="timer-settings">⚙️ 設定</button>
 
             <div id="timer-setting-panel" hidden>
-
                 <p>時間を選択してください</p>
-
                 <div class="timer-wheels">
-
                     <div class="timer-unit">
                         <select id="timer-hours"></select>
                         <span>時間</span>
                     </div>
-
                     <span class="timer-colon">:</span>
-
                     <div class="timer-unit">
                         <select id="timer-minutes"></select>
                         <span>分</span>
                     </div>
-
                     <span class="timer-colon">:</span>
-
                     <div class="timer-unit">
                         <select id="timer-seconds"></select>
                         <span>秒</span>
                     </div>
-
                 </div>
-
                 <button id="timer-confirm">決定</button>
-
             </div>
 
             <br>
-
             <button id="timer-start">▶ スタート</button>
             <button id="timer-pause">⏸ 一時停止</button>
             <button id="timer-reset">🔄 リセット</button>
-
         </section>
 
-
-        <!-- 🔔 アラーム -->
+        <!-- アラーム -->
         <section id="alarm" class="app-panel">
-
             <h2>🔔 アラーム</h2>
-
             <div id="alarm-display">未設定</div>
 
             <button id="alarm-settings">⚙️ 設定</button>
 
             <div id="alarm-setting-panel" hidden>
-
                 <p>アラーム時刻を選択してください</p>
-
                 <select id="alarm-hours"></select>
                 :
                 <select id="alarm-minutes"></select>
-
                 <br>
-
                 <button id="alarm-confirm">決定</button>
-
             </div>
 
             <button id="alarm-cancel">🔕 解除</button>
-
         </section>
 
-
-        <!-- ⏱️ ストップウォッチ -->
+        <!-- ストップウォッチ -->
         <section id="stopwatch" class="app-panel">
-
             <h2>⏱️ ストップウォッチ</h2>
-
-            <div id="stopwatch-display">
-                00:00:00.00
-            </div>
+            <div id="stopwatch-display">00:00:00.00</div>
 
             <div id="stopwatch-controls">
                 <button id="stopwatch-start">▶ スタート</button>
@@ -185,59 +132,106 @@
                 <h3>ラップタイム</h3>
                 <ol id="stopwatch-lap-list"></ol>
             </div>
-
         </section>
 
-
-        <!-- 🌦️ 天気 -->
+        <!-- 天気 -->
         <section id="weather" class="app-panel">
-
             <h2>🌦️ 天気</h2>
-
-            <div id="weather-display">
-                天気情報を取得中...
-            </div>
-
+            <div id="weather-display">天気情報を取得中...</div>
         </section>
-
     </section>
 
-
-    <!-- =========================
-         ⚙️ 設定
-    ========================== -->
+    <!-- 設定 -->
     <section id="settings">
-
         <h2>⚙️ 設定</h2>
 
         <button
             id="settings-items"
             aria-expanded="false"
             aria-controls="settings-panel"
-        >
-            項目変更
-        </button>
+        >項目変更</button>
 
         <div id="settings-panel" hidden>
-
-            <!-- 時計の表示方式 -->
             <h3>⌚ 時計の表示方式</h3>
-
             <select id="clock-mode">
                 <option value="analog">アナログ</option>
                 <option value="digital">デジタル</option>
-                <option value="hybrid" selected>
-                    アナログ／デジタル
-                </option>
+                <option value="hybrid" selected>アナログ／デジタル</option>
             </select>
 
-            <!-- 色変更 -->
-            <h3>🎨 色変更</h3>
+            <hr>
 
-            <label for="color-target">
-                変更する項目：
-            </label>
+            <!-- テーマ -->
+            <h3>🎨 テーマ</h3>
+            <label for="theme-select">テーマを選択：</label>
+            <select id="theme-select">
+                <option value="default">標準テーマ</option>
 
+                <optgroup label="カラーテーマ">
+                    <option value="red">赤系</option>
+                    <option value="blue">青系</option>
+                    <option value="green">緑系</option>
+                    <option value="yellow">黄色系</option>
+                    <option value="purple">紫系</option>
+                    <option value="dark">ダークモード</option>
+                </optgroup>
+
+                <optgroup label="木目調テーマ">
+                    <option value="wood-oak">ナチュラルオーク</option>
+                    <option value="wood-walnut">ダークウォールナット</option>
+                    <option value="wood-maple">メープル</option>
+                    <option value="wood-cherry">チェリー</option>
+                    <option value="wood-mahogany">マホガニー</option>
+                    <option value="wood-birch">バーチ</option>
+                    <option value="wood-teak">チーク</option>
+                    <option value="wood-ebony">エボニー</option>
+                    <option value="wood-pine">パイン</option>
+                    <option value="wood-antique">アンティークウッド</option>
+                </optgroup>
+
+                <optgroup label="写真テーマ">
+                    <option value="photo-forest">森林</option>
+                    <option value="photo-sea">海</option>
+                    <option value="photo-mountain">山と湖</option>
+                    <option value="photo-night">星空</option>
+                    <option value="photo-cherry">桜</option>
+                    <option value="photo-snow">雪景色</option>
+                </optgroup>
+
+                <option value="photo-custom">アップロードした写真</option>
+            </select>
+
+            <button id="theme-apply">テーマを適用</button>
+
+            <p id="theme-status" aria-live="polite">
+                現在のテーマ：標準テーマ
+            </p>
+
+            <label for="theme-image-fit">背景画像の表示方法：</label>
+            <select id="theme-image-fit">
+                <option value="cover">全面表示</option>
+                <option value="contain">全体表示</option>
+            </select>
+
+            <div id="photo-upload-area">
+                <h3>📷 自分の写真を使う</h3>
+                <p>画像を選ぶと、背景テーマとして保存できるよ。</p>
+                <input
+                    type="file"
+                    id="theme-photo-upload"
+                    accept="image/*"
+                >
+                <button id="theme-photo-clear" type="button">
+                    アップロード写真を削除
+                </button>
+            </div>
+
+            <hr>
+
+            <!-- 手動の色変更 -->
+            <h3>🖌️ 色の個別変更</h3>
+
+            <label for="color-target">変更する項目：</label>
             <select id="color-target">
                 <option value="background">背景</option>
                 <option value="text">文字</option>
@@ -251,20 +245,11 @@
                 aria-label="変更する色"
             >
 
-            <button id="color-apply">
-                色を適用
-            </button>
-
+            <button id="color-apply">色を適用</button>
         </div>
-
     </section>
-
 </main>
 
-
-<!-- =========================
-     JavaScript
-========================== -->
 <script src="js/clock.js"></script>
 <script src="js/worldtime.js"></script>
 <script src="js/SYSsound.js"></script>
