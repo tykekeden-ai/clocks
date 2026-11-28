@@ -4,12 +4,13 @@
 // ==================================
 
 function initializeSettings() {
-
-    // 設定欄の要素
     const settingsButton = document.getElementById("settings-items");
     const settingsPanel = document.getElementById("settings-panel");
 
-    // 設定欄を開閉
+    // ==================================
+    // 設定欄の開閉
+    // ==================================
+
     if (settingsButton && settingsPanel) {
         settingsButton.addEventListener("click", () => {
             settingsPanel.hidden = !settingsPanel.hidden;
@@ -31,113 +32,128 @@ function initializeSettings() {
     const colorPicker = document.getElementById("color-picker");
     const colorApply = document.getElementById("color-apply");
 
-    // 色を適用する対象
-    function getColorElements(target) {
+    if (!colorTarget || !colorPicker || !colorApply) {
+        console.error("色変更に必要なHTML要素が見つかりません。");
+        return;
+    }
+
+    const colorDefaults = {
+        background: "#ffffff",
+        text: "#000000",
+        application: "#ffffff"
+    };
+
+    // 色を適用する
+    function applyColor(target, color) {
+        if (!/^#[0-9a-fA-F]{6}$/.test(color)) {
+            return;
+        }
+
         switch (target) {
             case "background":
-                return [document.body];
+                document.documentElement.style.setProperty(
+                    "--page-bg",
+                    color
+                );
+                break;
 
             case "text":
-                return [
-                    document.querySelector("h1"),
-                    ...document.querySelectorAll("h2, h3, p, label"),
-                    ...document.querySelectorAll("section")
+                document.documentElement.style.setProperty(
+                    "--text-color",
+                    color
+                );
+
+                document.documentElement.style.setProperty(
+                    "--input-text",
+                    color
+                );
+                break;
+
+            case "application": {
+                const appAreas = [
+                    document.getElementById("clock-section"),
+                    document.getElementById("applications")
                 ];
 
-            case "clock":
-                return [
-                    document.getElementById("clock"),
-                    document.getElementById("analog-clock")
-                ];
+                appAreas.forEach(area => {
+                    if (!area) return;
 
-            case "timer":
-                return [document.getElementById("timer")];
+                    area.style.setProperty("--app-bg", color);
+                    area.style.setProperty("--app-border", color);
+                    area.style.setProperty("--button-bg", color);
+                    area.style.setProperty("--input-bg", color);
+                    area.style.setProperty("--input-border", color);
+                });
 
-            case "alarm":
-                return [document.getElementById("alarm")];
-
-            case "button":
-                return [...document.querySelectorAll("button")];
-
-            default:
-                return [];
+                break;
+            }
         }
     }
 
-    // 選択した色を適用
-    function applyColor(target, color) {
-        const elements = getColorElements(target);
+    // ==================================
+    // 💾 保存済みの色を復元
+    // ==================================
 
-        elements.forEach(element => {
-            if (!element) return;
+    const targets = [
+        "background",
+        "text",
+        "application"
+    ];
 
-            if (
-                target === "background" ||
-                target === "clock" ||
-                target === "timer" ||
-                target === "alarm"
-            ) {
-                element.style.background = color;
+    targets.forEach(target => {
+        const savedColor = localStorage.getItem(
+            "clock-color-" + target
+        );
 
-            } else if (target === "text") {
-                element.style.color = color;
+        if (savedColor) {
+            applyColor(target, savedColor);
+        }
+    });
 
-            } else if (target === "button") {
-                element.style.background = color;
-            }
-        });
-    }
+    // ==================================
+    // 🎨 色を適用するボタン
+    // ==================================
 
-    // 色変更ボタン
-    if (colorApply && colorTarget && colorPicker) {
+    colorApply.addEventListener("click", () => {
+        const target = colorTarget.value;
+        const color = colorPicker.value;
 
-        colorApply.addEventListener("click", () => {
-            const target = colorTarget.value;
-            const color = colorPicker.value;
+        applyColor(target, color);
 
-            applyColor(target, color);
+        localStorage.setItem(
+            "clock-color-" + target,
+            color
+        );
+    });
 
-            localStorage.setItem(
-                "clock-color-" + target,
-                color
-            );
-        });
+    // ==================================
+    // 項目を選んだときの色表示
+    // ==================================
 
-        // 保存済みの色を読み込む
-        const colorTargets = [
-            "background",
-            "text",
-            "clock",
-            "timer",
-            "alarm",
-            "button"
-        ];
+    colorTarget.addEventListener("change", () => {
+        const target = colorTarget.value;
 
-        colorTargets.forEach(target => {
-            const savedColor = localStorage.getItem(
-                "clock-color-" + target
-            );
+        const savedColor = localStorage.getItem(
+            "clock-color-" + target
+        );
 
-            if (savedColor) {
-                applyColor(target, savedColor);
-            }
-        });
+        colorPicker.value =
+            savedColor || colorDefaults[target] || "#000000";
+    });
 
-        // 項目を選んだとき保存済みの色を表示
-        colorTarget.addEventListener("change", () => {
-            const savedColor = localStorage.getItem(
-                "clock-color-" + colorTarget.value
-            );
-
-            colorPicker.value = savedColor || "#000000";
-        });
-
-    } else {
-        console.error("色変更に必要なHTML要素が見つかりません。");
-    }
+    // 初期表示の色を設定
+    colorPicker.value =
+        localStorage.getItem(
+            "clock-color-" + colorTarget.value
+        ) ||
+        colorDefaults[colorTarget.value] ||
+        "#000000";
 }
 
-// HTMLの読み込み状態に応じて初期化
+// ==================================
+// HTML読み込み後に初期化
+// ==================================
+
 if (document.readyState === "loading") {
     document.addEventListener(
         "DOMContentLoaded",
