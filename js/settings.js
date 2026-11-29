@@ -1,4 +1,3 @@
-
 // ==========================================
 // ⚙️ 時計アプリ 設定・テーマ管理
 // ==========================================
@@ -41,55 +40,25 @@ function initializeSettings() {
     // ------------------------------------------
 
     const woodImages = {
-        "wood-oak":
-            "https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-walnut":
-            "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-maple":
-            "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-cherry":
-            "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-mahogany":
-            "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-birch":
-            "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-teak":
-            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-ebony":
-            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-pine":
-            "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1800&q=80",
-
-        "wood-antique":
-            "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1800&q=80"
+        "wood-oak": "photo/wood-oak.jpg",
+        "wood-walnut": "photo/wood-walnut.jpg",
+        "wood-maple": "photo/wood-maple.jpg",
+        "wood-cherry": "photo/wood-cherry.jpg",
+        "wood-mahogany": "photo/wood-mahogany.jpg",
+        "wood-birch": "photo/wood-birch.jpg",
+        "wood-teak": "photo/wood-teak.jpg",
+        "wood-ebony": "photo/wood-ebony.jpg",
+        "wood-pine": "photo/wood-pine.jpg",
+        "wood-antique": "photo/wood-antique.jpg"
     };
 
     const photoImages = {
-        "photo-forest":
-            "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85",
-
-        "photo-sea":
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85",
-
-        "photo-mountain":
-            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85",
-
-        "photo-night":
-            "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85",
-
-        "photo-cherry":
-            "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85",
-
-        "photo-snow":
-            "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1800&q=85"
+        "photo-forest": "photo/photo-forest.jpg",
+        "photo-sea": "photo/photo-sea.jpg",
+        "photo-mountain": "photo/photo-mountain.jpg",
+        "photo-night": "photo/photo-night.jpg",
+        "photo-cherry": "photo/photo-cherry.jpg",
+        "photo-snow": "photo/photo-snow.jpg"
     };
 
     // ------------------------------------------
