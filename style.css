@@ -6,13 +6,10 @@
 :root {
     --page-bg: #ffffff;
     --text-color: #000000;
-
     --app-bg: rgba(255, 255, 255, 0.92);
     --app-border: #333333;
-
     --button-bg: #333333;
     --button-text: #ffffff;
-
     --input-bg: #ffffff;
     --input-text: #000000;
     --input-border: #555555;
@@ -271,15 +268,41 @@ input[type="file"] {
     color: var(--text-color);
 }
 
-/* ---------- タイマー ---------- */
+/* ---------- 時間管理：作成エリア ---------- */
 
-#timer-display {
-    margin: 12px 0;
-    font-size: 2rem;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
+#timer-creator,
+#alarm-creator,
+#stopwatch-creator {
+    padding: 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    background: var(--app-bg);
 }
+
+#timer-creator > input,
+#alarm-creator > input,
+#stopwatch-creator > input {
+    width: calc(100% - 16px);
+    max-width: 360px;
+}
+
+#timer-creator label,
+#alarm-creator label,
+#stopwatch-creator label {
+    display: block;
+    margin: 8px 4px 2px;
+    font-weight: bold;
+}
+
+#timer-presets {
+    margin: 12px 0;
+}
+
+#timer-presets button {
+    min-width: 55px;
+}
+
+/* ---------- タイマー ---------- */
 
 .timer-wheels {
     display: flex;
@@ -305,42 +328,153 @@ input[type="file"] {
     font-weight: bold;
 }
 
-/* ---------- アラーム ---------- */
+#timer-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
 
-#alarm-display {
+.timer-card {
+    padding: 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    background: var(--app-bg);
+}
+
+.timer-card h3 {
+    margin: 4px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.timer-card-display {
     margin: 12px 0;
     font-size: 1.8rem;
     font-weight: bold;
     text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-card-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.timer-card.completed {
+    border-width: 2px;
+}
+
+/* ---------- アラーム ---------- */
+
+#alarm-hours,
+#alarm-minutes {
+    min-width: 70px;
+}
+
+#alarm-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.alarm-card {
+    padding: 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    background: var(--app-bg);
+}
+
+.alarm-card h3 {
+    margin: 4px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.alarm-card-time {
+    margin: 12px 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.alarm-card-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.alarm-card.triggered {
+    border-width: 2px;
 }
 
 /* ---------- ストップウォッチ ---------- */
 
-#stopwatch-display {
-    margin: 12px 0;
-    font-size: 1.8rem;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
+#stopwatch-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
 }
 
-#stopwatch-controls {
+.stopwatch-card {
+    padding: 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    background: var(--app-bg);
+}
+
+.stopwatch-card h3 {
+    margin: 4px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.stopwatch-card-display {
+    margin: 12px 0;
+    font-size: 1.7rem;
+    font-weight: bold;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.stopwatch-card-controls {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 4px;
 }
 
-#stopwatch-laps {
-    margin-top: 16px;
+.stopwatch-card-laps {
+    margin-top: 14px;
 }
 
-#stopwatch-lap-list {
+.stopwatch-card-laps ol {
     padding-left: 28px;
 }
 
-#stopwatch-lap-list li {
+.stopwatch-card-laps li {
     padding: 5px 0;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- 共通 ---------- */
+
+#timer-list:empty::after,
+#alarm-list:empty::after,
+#stopwatch-list:empty::after {
+    display: block;
+    padding: 12px;
+    color: var(--text-color);
+    opacity: 0.7;
+    text-align: center;
+    content: "まだ登録されていません";
+}
+
+.app-panel hr {
+    margin: 18px 0;
+    border: 0;
+    border-top: 1px solid var(--app-border);
 }
 
 /* ---------- 天気 ---------- */
@@ -436,9 +570,13 @@ input[type="file"] {
         font-size: 1.7rem;
     }
 
-    #timer-display,
-    #stopwatch-display {
+    .timer-card-display,
+    .alarm-card-time {
         font-size: 1.5rem;
+    }
+
+    .stopwatch-card-display {
+        font-size: 1.35rem;
     }
 
     button {
@@ -452,5 +590,17 @@ input[type="file"] {
 
     #theme-select {
         width: calc(100% - 8px);
+    }
+
+    .timer-card-controls,
+    .alarm-card-controls,
+    .stopwatch-card-controls {
+        justify-content: center;
+    }
+
+    .timer-card-controls button,
+    .alarm-card-controls button,
+    .stopwatch-card-controls button {
+        flex: 1 1 auto;
     }
 }
