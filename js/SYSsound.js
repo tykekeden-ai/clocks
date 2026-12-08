@@ -1,60 +1,132 @@
 
-// =========================
-// 🔊 SYS Sound
-// システムサウンド管理
-// =========================
+/* =====================================
+   SYSsound.js
+   CLOCKS V2.0 共通音声管理
+===================================== */
 
-const SYS_SOUND_URL =
-    "https://tykekeden-ai.github.io/clocks/alarm.mp3";
+(() => {
+    "use strict";
 
-const SYS_SOUND = new Audio(SYS_SOUND_URL);
+    const SOUND_FILE = "alarm.mp3";
 
-SYS_SOUND.preload = "auto";
-SYS_SOUND.loop = true;
+    // 現在、音を鳴らす必要がある項目
+    const activeSources = new Set();
 
-// =========================
-// 🔊 システムサウンド再生
-// =========================
+    // 共通オーディオ
+    let audio = null;
 
-function playSysSound() {
-    SYS_SOUND.currentTime = 0;
+    // 音声が利用可能か
+    let soundReady = false;
 
-    return SYS_SOUND.play()
-        .then(() => {
-            console.log("🔊 SYS Sound 再生成功");
-        })
-        .catch(error => {
-            console.error("🔇 SYS Sound 再生失敗:", error);
-            throw error;
+    // 音声初期化
+    function initializeSound() {
+        if (audio) {
+            return audio;
+        }
+
+        audio = new Audio(SOUND_FILE);
+        audio.loop = true;
+        audio.preload = "auto";
+
+        audio.addEventListener("error", () => {
+            console.error("音声ファイルを読み込めませんでした:", SOUND_FILE);
+            soundReady = false;
         });
-}
 
-// =========================
-// 🔇 システムサウンド停止
-// =========================
+        return audio;
+    }
 
-function stopSysSound() {
-    SYS_SOUND.pause();
-    SYS_SOUND.currentTime = 0;
+    // ユーザー操作後に音声を準備する
+    async function prepareSysSound() {
+        const player = initializeSound();
 
-    console.log("🔇 SYS Sound 停止");
-}
+        try {
+            player.muted = true;
+            await player.play();
 
-// =========================
-// 🔊 システムサウンド準備
-// =========================
+            player.pause();
+            player.currentTime = 0;
+            player.muted = false;
 
-function prepareSysSound() {
-    SYS_SOUND.currentTime = 0;
+            soundReady = true;
+            return true;
+        } catch (error) {
+            player.muted = false;
+            soundReady = false;
 
-    return SYS_SOUND.play()
-        .then(() => {
-            SYS_SOUND.pause();
-            SYS_SOUND.currentTime = 0;
+            console.warn("音声の準備に失敗しました:", error);
+            return false;
+        }
+    }
 
-            console.log("🔊 SYS Sound 準備完了");
-        })
-        .catch(error => {
-            console.error("🔇 SYS Sound 準備失敗:", error);
-        });
-}
+    // 音声再生
+    async function playSysSound(sourceId = "default") {
+        const id = String(sourceId);
+        const player = initializeSound();
+
+        // 再生要求を登録
+        activeSources.add(id);
+
+        if (!soundReady) {
+            try {
+                await player.play();
+                soundReady = true;
+            } catch (error) {
+                console.warn("音声を再生できませんでした:", error);
+                return false;
+            }
+        } else {
+            try {
+                await player.play();
+            } catch (error) {
+                console.warn("音声を再生できませんでした:", error);
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // 指定された項目だけ音声停止
+    function stopSysSound(sourceId = "default") {
+        const id = String(sourceId);
+
+        activeSources.delete(id);
+
+        // ほかに再生要求が残っていれば鳴らし続ける
+        if (activeSources.size > 0) {
+            return;
+        }
+
+        if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    }
+
+    // すべての音声を停止
+    function stopAllSysSounds() {
+        activeSources.clear();
+
+        if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    }
+
+    // 再生中の項目を取得
+    function getActiveSoundSources() {
+        return Array.from(activeSources);
+    }
+
+    // 外部スクリプトから利用可能にする
+    window.prepareSysSound = prepareSysSound;
+    window.playSysSound = playSysSound;
+    window.stopSysSound = stopSysSound;
+    window.stopAllSysSounds = stopAllSysSounds;
+    window.getActiveSoundSources = getActiveSoundSources;
+
+    // 初期化
+    initializeSound();
+
+})();
