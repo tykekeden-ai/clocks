@@ -604,3 +604,65 @@ input[type="file"] {
         flex: 1 1 auto;
     }
 }
+
+/* =====================================
+   CLOCKS V2.0
+   世界時計・日時表示デザイン
+===================================== */
+
+#world-clocks {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(190px, 1fr)
+    );
+    gap: 12px;
+    margin: 14px 0;
+}
+
+#world-clocks .world-clock-card {
+    min-width: 0;
+    padding: 14px 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    background: var(--app-bg);
+    color: var(--text-color);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.world-clock-city {
+    margin: 2px 0 12px;
+    font-size: 1.05rem;
+    font-weight: bold;
+}
+
+.world-clock-datetime {
+    margin: 8px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+}
+
+.world-clock-offset {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    #world-clocks {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #world-clocks .world-clock-card {
+        padding: 12px;
+    }
+
+    .world-clock-datetime {
+        font-size: 0.95rem;
+    }
+}
