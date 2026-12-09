@@ -2,7 +2,7 @@
 /* =====================================
    timer.js
    CLOCKS V2.0
-   無制限・複数タイマー管理
+   複数タイマー管理・修正版
 ===================================== */
 
 (() => {
@@ -10,6 +10,7 @@
 
     const STORAGE_KEY = "clocks_v2_timers";
 
+    // HTML要素
     const nameInput = document.getElementById("timer-name");
     const hoursInput = document.getElementById("timer-hours");
     const minutesInput = document.getElementById("timer-minutes");
@@ -35,13 +36,37 @@
 
     let timerCounter = 0;
 
-    // ---------------------------------
+    // =================================
+    // 時間選択欄の初期化
+    // =================================
+
+    function populateTimeSelect(select, max) {
+        select.replaceChildren();
+
+        for (let i = 0; i <= max; i++) {
+            const option = document.createElement("option");
+
+            option.value = String(i);
+            option.textContent = String(i).padStart(2, "0");
+
+            select.appendChild(option);
+        }
+
+        select.value = "0";
+    }
+
+    populateTimeSelect(hoursInput, 99);
+    populateTimeSelect(minutesInput, 59);
+    populateTimeSelect(secondsInput, 59);
+
+    // =================================
     // 共通処理
-    // ---------------------------------
+    // =================================
 
     function createId() {
-        return "timer-" + Date.now() + "-" +
-            (++timerCounter);
+        timerCounter++;
+
+        return "timer-" + Date.now() + "-" + timerCounter;
     }
 
     function formatTime(totalSeconds) {
@@ -73,22 +98,22 @@
         return Math.max(0, timer.remainingSeconds);
     }
 
-    // ---------------------------------
+    // =================================
     // 保存
-    // ---------------------------------
+    // =================================
 
     function saveTimers() {
-        const data = Array.from(timers.values()).map(timer => ({
-            id: timer.id,
-            name: timer.name,
-            durationSeconds: timer.durationSeconds,
-            remainingSeconds: getRemaining(timer),
-            running: timer.running,
-            endAt: timer.endAt,
-            completed: timer.completed
-        }));
-
         try {
+            const data = Array.from(timers.values()).map(timer => ({
+                id: timer.id,
+                name: timer.name,
+                durationSeconds: timer.durationSeconds,
+                remainingSeconds: getRemaining(timer),
+                running: timer.running,
+                endAt: timer.endAt,
+                completed: timer.completed
+            }));
+
             localStorage.setItem(
                 STORAGE_KEY,
                 JSON.stringify(data)
@@ -98,9 +123,9 @@
         }
     }
 
-    // ---------------------------------
+    // =================================
     // 音声
-    // ---------------------------------
+    // =================================
 
     function playTimerSound(timer) {
         if (typeof window.playSysSound === "function") {
@@ -114,9 +139,39 @@
         }
     }
 
-    // ---------------------------------
-    // 表示
-    // ---------------------------------
+    // =================================
+    // 通知
+    // =================================
+
+    function requestNotificationPermission() {
+        if (
+            "Notification" in window &&
+            Notification.permission === "default"
+        ) {
+            Notification.requestPermission().catch(error => {
+                console.warn("通知許可を取得できませんでした:", error);
+            });
+        }
+    }
+
+    function showTimerNotification(timer) {
+        if (
+            "Notification" in window &&
+            Notification.permission === "granted"
+        ) {
+            try {
+                new Notification("タイマー終了", {
+                    body: timer.name + " が終了しました！"
+                });
+            } catch (error) {
+                console.warn("通知を表示できませんでした:", error);
+            }
+        }
+    }
+
+    // =================================
+    // ボタン作成
+    // =================================
 
     function createButton(label, action) {
         const button = document.createElement("button");
@@ -128,13 +183,18 @@
         return button;
     }
 
+    // =================================
+    // タイマーカード作成
+    // =================================
+
     function createTimerCard(timer) {
         const card = document.createElement("article");
+
         card.className = "timer-card";
         card.dataset.timerId = timer.id;
 
         const title = document.createElement("h3");
-        title.textContent = "タイマー";
+        title.textContent = timer.name;
 
         const nameLabel = document.createElement("label");
         nameLabel.textContent = "名前";
@@ -178,11 +238,15 @@
             controls
         );
 
+        // 名前変更
         nameField.addEventListener("input", () => {
             timer.name = nameField.value;
+
+            updateTimerDisplay(timer);
             saveTimers();
         });
 
+        // ボタン操作
         card.addEventListener("click", event => {
             const button = event.target.closest("button");
 
@@ -190,7 +254,10 @@
                 return;
             }
 
-            handleAction(timer.id, button.dataset.action);
+            handleAction(
+                timer.id,
+                button.dataset.action
+            );
         });
 
         elements.set(timer.id, {
@@ -210,19 +277,24 @@
         updateTimerDisplay(timer);
     }
 
+    // =================================
+    // 表示更新
+    // =================================
+
     function updateTimerDisplay(timer) {
         const ui = elements.get(timer.id);
 
-        if (!ui) {
-            return;
-        }
+        if (!ui) return;
 
         const remaining = getRemaining(timer);
 
-        ui.display.textContent = formatTime(remaining);
         ui.title.textContent = timer.name || "タイマー";
+        ui.display.textContent = formatTime(remaining);
 
-        ui.card.classList.toggle("completed", timer.completed);
+        ui.card.classList.toggle(
+            "completed",
+            timer.completed
+        );
 
         if (timer.completed) {
             ui.status.textContent = "終了しました！";
@@ -233,30 +305,24 @@
             ui.startButton.disabled = true;
             ui.pauseButton.disabled = false;
         } else {
-            ui.status.textContent = "一時停止中";
+            ui.status.textContent = "停止中";
             ui.startButton.disabled = false;
             ui.pauseButton.disabled = true;
         }
     }
 
-    // ---------------------------------
+    // =================================
     // タイマー操作
-    // ---------------------------------
+    // =================================
 
     function startTimer(timer) {
-        if (timer.completed || timer.running) {
-            return;
-        }
+        if (timer.completed || timer.running) return;
 
-        if (timer.remainingSeconds <= 0) {
-            return;
-        }
+        if (timer.remainingSeconds <= 0) return;
 
-        if (typeof window.prepareSysSound === "function") {
-            window.prepareSysSound();
-        }
+        timer.endAt = Date.now() +
+            timer.remainingSeconds * 1000;
 
-        timer.endAt = Date.now() + timer.remainingSeconds * 1000;
         timer.running = true;
 
         saveTimers();
@@ -264,9 +330,7 @@
     }
 
     function pauseTimer(timer) {
-        if (!timer.running) {
-            return;
-        }
+        if (!timer.running) return;
 
         timer.remainingSeconds = getRemaining(timer);
         timer.running = false;
@@ -289,9 +353,7 @@
     }
 
     function completeTimer(timer) {
-        if (timer.completed) {
-            return;
-        }
+        if (timer.completed) return;
 
         timer.running = false;
         timer.completed = true;
@@ -299,20 +361,10 @@
         timer.endAt = null;
 
         playTimerSound(timer);
+        showTimerNotification(timer);
 
         saveTimers();
         updateTimerDisplay(timer);
-
-        if ("Notification" in window &&
-            Notification.permission === "granted") {
-            try {
-                new Notification("タイマー終了", {
-                    body: timer.name + " が終了しました！"
-                });
-            } catch (error) {
-                console.warn("通知を表示できませんでした:", error);
-            }
-        }
     }
 
     function deleteTimer(timer) {
@@ -334,9 +386,7 @@
     function handleAction(id, action) {
         const timer = timers.get(id);
 
-        if (!timer) {
-            return;
-        }
+        if (!timer) return;
 
         switch (action) {
             case "start":
@@ -361,32 +411,31 @@
         }
     }
 
-    // ---------------------------------
+    // =================================
     // 新規タイマー作成
-    // ---------------------------------
+    // =================================
 
     function createTimer() {
-        if (typeof window.prepareSysSound === "function") {
-            window.prepareSysSound();
+        const hours = Number(hoursInput.value);
+        const minutes = Number(minutesInput.value);
+        const seconds = Number(secondsInput.value);
+
+        if (
+            !Number.isInteger(hours) ||
+            hours < 0 || hours > 99 ||
+            !Number.isInteger(minutes) ||
+            minutes < 0 || minutes > 59 ||
+            !Number.isInteger(seconds) ||
+            seconds < 0 || seconds > 59
+        ) {
+            alert("時間を正しく設定してください。");
+            return;
         }
 
-        const hours = Math.max(
-            0,
-            Math.floor(Number(hoursInput.value) || 0)
-        );
-
-        const minutes = Math.max(
-            0,
-            Math.floor(Number(minutesInput.value) || 0)
-        );
-
-        const seconds = Math.max(
-            0,
-            Math.floor(Number(secondsInput.value) || 0)
-        );
-
         const durationSeconds =
-            hours * 3600 + minutes * 60 + seconds;
+            hours * 3600 +
+            minutes * 60 +
+            seconds;
 
         if (durationSeconds <= 0) {
             alert("1秒以上の時間を設定してください。");
@@ -412,63 +461,51 @@
         hoursInput.value = "0";
         minutesInput.value = "0";
         secondsInput.value = "0";
+
+        requestNotificationPermission();
     }
 
-    createButton.addEventListener("click", createTimer);
+    createButton.addEventListener("click", event => {
+        event.preventDefault();
+        createTimer();
+    });
 
-    // ---------------------------------
+    // =================================
     // プリセット
-    // ---------------------------------
+    // =================================
 
     if (presets) {
         presets.addEventListener("click", event => {
             const button = event.target.closest("[data-timer-preset]");
 
-            if (!button) {
-                return;
-            }
+            if (!button) return;
 
             const totalSeconds = Number(
                 button.dataset.timerPreset
             );
 
-            if (!Number.isFinite(totalSeconds) ||
-                totalSeconds <= 0) {
+            if (
+                !Number.isFinite(totalSeconds) ||
+                totalSeconds <= 0
+            ) {
                 return;
             }
 
-            hoursInput.value = Math.floor(totalSeconds / 3600);
-            minutesInput.value = Math.floor(
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor(
                 (totalSeconds % 3600) / 60
             );
-            secondsInput.value = totalSeconds % 60;
+            const seconds = totalSeconds % 60;
+
+            hoursInput.value = String(hours);
+            minutesInput.value = String(minutes);
+            secondsInput.value = String(seconds);
         });
     }
 
-    // ---------------------------------
-    // 通知許可
-    // ---------------------------------
-
-    function requestNotificationPermission() {
-        if (
-            "Notification" in window &&
-            Notification.permission === "default"
-        ) {
-            Notification.requestPermission().catch(error => {
-                console.warn("通知許可を取得できませんでした:", error);
-            });
-        }
-    }
-
-    createButton.addEventListener(
-        "click",
-        requestNotificationPermission,
-        { once: true }
-    );
-
-    // ---------------------------------
-    // 復元
-    // ---------------------------------
+    // =================================
+    // 保存データ復元
+    // =================================
 
     function loadTimers() {
         let savedData = [];
@@ -478,12 +515,13 @@
                 localStorage.getItem(STORAGE_KEY) || "[]"
             );
         } catch (error) {
-            console.error("タイマーの保存データを読み込めません:", error);
+            console.error(
+                "タイマーの保存データを読み込めません:",
+                error
+            );
         }
 
-        if (!Array.isArray(savedData)) {
-            return;
-        }
+        if (!Array.isArray(savedData)) return;
 
         savedData.forEach(data => {
             if (!data || typeof data.id !== "string") {
@@ -492,7 +530,10 @@
 
             const duration = Number(data.durationSeconds);
 
-            if (!Number.isFinite(duration) || duration <= 0) {
+            if (
+                !Number.isFinite(duration) ||
+                duration <= 0
+            ) {
                 return;
             }
 
@@ -501,11 +542,14 @@
                 name: typeof data.name === "string"
                     ? data.name
                     : "タイマー",
+
                 durationSeconds: duration,
+
                 remainingSeconds: Math.max(
                     0,
                     Number(data.remainingSeconds) || 0
                 ),
+
                 running: Boolean(data.running),
                 endAt: Number(data.endAt) || null,
                 completed: Boolean(data.completed)
@@ -518,7 +562,6 @@
                     timer.remainingSeconds = 0;
                     timer.endAt = null;
 
-                    // 再読み込み中に終了したタイマーも通知音を要求
                     playTimerSound(timer);
                 } else {
                     timer.remainingSeconds = Math.ceil(
@@ -537,42 +580,30 @@
         saveTimers();
     }
 
-    // ---------------------------------
+    // =================================
     // 全タイマー更新
-    // ---------------------------------
+    // =================================
 
     function updateAllTimers() {
-        let changed = false;
-
         timers.forEach(timer => {
-            if (!timer.running) {
-                return;
-            }
+            if (!timer.running) return;
 
-            const remaining = getRemaining(timer);
-
-            if (remaining <= 0) {
+            if (getRemaining(timer) <= 0) {
                 completeTimer(timer);
-                changed = true;
             } else {
                 updateTimerDisplay(timer);
             }
         });
-
-        if (changed) {
-            saveTimers();
-        }
     }
 
-    // ---------------------------------
+    // =================================
     // 起動
-    // ---------------------------------
+    // =================================
 
     loadTimers();
 
     setInterval(updateAllTimers, 250);
 
-    // ページを離れる直前にも保存
     window.addEventListener("pagehide", saveTimers);
 
     console.log("CLOCKS V2.0 タイマーを起動しました。");
