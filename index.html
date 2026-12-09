@@ -18,7 +18,6 @@
     <!-- メイン時計 -->
     <section id="clock-section">
         <div id="clock-display">
-            <!-- 日付はclock.jsで自動生成 -->
             <div id="analog-clock" class="analog-clock">
                 <span class="clock-number number-12">12</span>
                 <span class="clock-number number-3">3</span>
@@ -66,71 +65,121 @@
         <!-- タイマー -->
         <section id="timer" class="app-panel">
             <h2>⏱️ タイマー</h2>
-            <div id="timer-display">00:00:00</div>
 
-            <button id="timer-settings">⚙️ 設定</button>
+            <div id="timer-creator">
+                <h3>新しいタイマー</h3>
 
-            <div id="timer-setting-panel" hidden>
+                <label for="timer-name">名前</label>
+                <input
+                    type="text"
+                    id="timer-name"
+                    placeholder="タイマーの名前"
+                    maxlength="40"
+                >
+
                 <p>時間を選択してください</p>
+
                 <div class="timer-wheels">
                     <div class="timer-unit">
-                        <select id="timer-hours"></select>
+                        <select id="timer-hours" aria-label="時間"></select>
                         <span>時間</span>
                     </div>
+
                     <span class="timer-colon">:</span>
+
                     <div class="timer-unit">
-                        <select id="timer-minutes"></select>
+                        <select id="timer-minutes" aria-label="分"></select>
                         <span>分</span>
                     </div>
+
                     <span class="timer-colon">:</span>
+
                     <div class="timer-unit">
-                        <select id="timer-seconds"></select>
+                        <select id="timer-seconds" aria-label="秒"></select>
                         <span>秒</span>
                     </div>
                 </div>
-                <button id="timer-confirm">決定</button>
+
+                <div id="timer-presets">
+                    <p>プリセット</p>
+                    <button type="button" data-timer-preset="60">1分</button>
+                    <button type="button" data-timer-preset="180">3分</button>
+                    <button type="button" data-timer-preset="300">5分</button>
+                    <button type="button" data-timer-preset="600">10分</button>
+                    <button type="button" data-timer-preset="900">15分</button>
+                    <button type="button" data-timer-preset="1800">30分</button>
+                    <button type="button" data-timer-preset="2700">45分</button>
+                    <button type="button" data-timer-preset="3600">60分</button>
+                </div>
+
+                <button id="timer-create">＋ タイマーを追加</button>
             </div>
 
-            <br>
-            <button id="timer-start">▶ スタート</button>
-            <button id="timer-pause">⏸ 一時停止</button>
-            <button id="timer-reset">🔄 リセット</button>
+            <hr>
+
+            <h3>登録済みタイマー</h3>
+            <div id="timer-list">
+                <!-- timer.js がカードを生成 -->
+            </div>
         </section>
 
         <!-- アラーム -->
         <section id="alarm" class="app-panel">
             <h2>🔔 アラーム</h2>
-            <div id="alarm-display">未設定</div>
 
-            <button id="alarm-settings">⚙️ 設定</button>
+            <div id="alarm-creator">
+                <h3>新しいアラーム</h3>
 
-            <div id="alarm-setting-panel" hidden>
-                <p>アラーム時刻を選択してください</p>
-                <select id="alarm-hours"></select>
+                <label for="alarm-name">名前</label>
+                <input
+                    type="text"
+                    id="alarm-name"
+                    placeholder="アラームの名前"
+                    maxlength="40"
+                >
+
+                <p>アラーム時刻</p>
+
+                <select id="alarm-hours" aria-label="時"></select>
                 :
-                <select id="alarm-minutes"></select>
-                <br>
-                <button id="alarm-confirm">決定</button>
+                <select id="alarm-minutes" aria-label="分"></select>
+
+                <button id="alarm-create">＋ アラームを追加</button>
             </div>
 
-            <button id="alarm-cancel">🔕 解除</button>
+            <hr>
+
+            <h3>登録済みアラーム</h3>
+            <div id="alarm-list">
+                <!-- alarm.js がカードを生成 -->
+            </div>
         </section>
 
         <!-- ストップウォッチ -->
         <section id="stopwatch" class="app-panel">
             <h2>⏱️ ストップウォッチ</h2>
-            <div id="stopwatch-display">00:00:00.00</div>
 
-            <div id="stopwatch-controls">
-                <button id="stopwatch-start">▶ スタート</button>
-                <button id="stopwatch-stop">⏸ ストップ</button>
-                <button id="stopwatch-lap">🏁 ラップ</button>
-                <button id="stopwatch-reset">🔄 リセット</button>
+            <div id="stopwatch-creator">
+                <h3>新しいストップウォッチ</h3>
+
+                <label for="stopwatch-name">名前</label>
+                <input
+                    type="text"
+                    id="stopwatch-name"
+                    placeholder="ストップウォッチの名前"
+                    maxlength="40"
+                >
+
+                <button id="stopwatch-create">
+                    ＋ ストップウォッチを追加
+                </button>
             </div>
 
-            <div id="stopwatch-laps">
-                <h3>ラップタイム</h3>
-                <ol id="stopwatch-lap-list"></ol>
+            <hr>
+
+            <h3>登録済みストップウォッチ</h3>
+            <div id="stopwatch-list">
+                <!-- stopwatch.js がカードを生成 -->
             </div>
         </section>
 
